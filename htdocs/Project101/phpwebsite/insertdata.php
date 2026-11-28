@@ -12,7 +12,7 @@ $emp_adr = $_POST["emp_adr"] ?? '';
 $emp_skill = $_POST["emp_skill"] ?? '';
 $emp_tel = $_POST["emp_tel"] ?? '';
 $emp_user = $_POST["emp_user"] ?? '';
-$emp_pass = md5($_POST["emp_pass"] ?? '');
+$emp_pass = p101_hash_for_storage((string)($_POST["emp_pass"] ?? ''), p101_pass_column_len($con)); // MD5 until migrate_emp_pass.sql runs, then password_hash
 $emp_level = p101_safe_level((string)($_POST["emp_level"] ?? 'u')); // only 'a' or 'u'; only admins reach this page
 
 //บันทึกข้อมูลด้วย Prepared Statement

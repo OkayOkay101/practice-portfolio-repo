@@ -60,18 +60,18 @@ $order = 1; //ให้เริ่มนับแถวจากเลข 1
         ?>
           <tr>
             <td><?php echo $order++; ?></td>
-            <td><?php echo $row["emp_title"]; ?></td>
-            <td><?php echo $row["emp_name"]; ?></td>
-            <td><?php echo $row["emp_surname"]; ?></td>
-            <td><?php echo $row["emp_birthday"]; ?></td>
-            <td><?php echo $row["emp_adr"]; ?></td>
-            <td><?php echo $row["emp_skill"]; ?></td>
-            <td><?php echo $row["emp_tel"]; ?></td>
+            <td><?php echo htmlspecialchars((string)$row["emp_title"], ENT_QUOTES, 'UTF-8'); ?></td>
+            <td><?php echo htmlspecialchars((string)$row["emp_name"], ENT_QUOTES, 'UTF-8'); ?></td>
+            <td><?php echo htmlspecialchars((string)$row["emp_surname"], ENT_QUOTES, 'UTF-8'); ?></td>
+            <td><?php echo htmlspecialchars((string)$row["emp_birthday"], ENT_QUOTES, 'UTF-8'); ?></td>
+            <td><?php echo htmlspecialchars((string)$row["emp_adr"], ENT_QUOTES, 'UTF-8'); ?></td>
+            <td><?php echo htmlspecialchars((string)$row["emp_skill"], ENT_QUOTES, 'UTF-8'); ?></td>
+            <td><?php echo htmlspecialchars((string)$row["emp_tel"], ENT_QUOTES, 'UTF-8'); ?></td>
             <td>
               <!-- ปุ่มแก้ไข -->
-              <a href="editformdata.php?id=<?php echo $row["emp_id"]; ?>" class="btn btn-warning btn-sm">แก้ไข</a>
+              <a href="editformdata.php?id=<?php echo htmlspecialchars((string)$row["emp_id"], ENT_QUOTES, 'UTF-8'); ?>" class="btn btn-warning btn-sm">แก้ไข</a>
               <!-- ปุ่มลบ -->
-              <form method="post" action="deletedata.php" style="display:inline" onsubmit="return confirm('คุณต้องการลบข้อมูลนี้หรือไม่?');"><?= guard_csrf_field() ?><input type="hidden" name="id" value="<?php echo $row["emp_id"]; ?>"><button type="submit" class="btn btn-danger btn-sm">ลบ</button></form>
+              <form method="post" action="deletedata.php" style="display:inline" onsubmit="return confirm('คุณต้องการลบข้อมูลนี้หรือไม่?');"><?= guard_csrf_field() ?><input type="hidden" name="id" value="<?php echo htmlspecialchars((string)$row["emp_id"], ENT_QUOTES, 'UTF-8'); ?>"><button type="submit" class="btn btn-danger btn-sm">ลบ</button></form>
             </td>
 
           </tr>

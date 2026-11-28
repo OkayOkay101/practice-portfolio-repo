@@ -80,13 +80,17 @@ if (isset($_POST['submit'])) {
 <?php
 $result = $conn->query("SELECT * FROM users");
 while ($row = $result->fetch_assoc()) {
+    $uid = (int)$row['id'];
+    $uname = htmlspecialchars((string)$row['name'], ENT_QUOTES, 'UTF-8');
+    $uemail = htmlspecialchars((string)$row['email'], ENT_QUOTES, 'UTF-8');
+    // Never print password hashes on a public page.
     echo "<tr>
-        <td>{$row['id']}</td>
-        <td>{$row['name']}</td>
-        <td>{$row['email']}</td>
-        <td>{$row['password']}</td>
+        <td>{$uid}</td>
+        <td>{$uname}</td>
+        <td>{$uemail}</td>
+        <td>••••••</td>
         <td>
-            <a href='edit.php?id={$row['id']}'>Edit</a> | 
+            <a href='edit.php?id={$uid}'>Edit</a> |
             <form method='post' action='delete.php' style='display:inline' onsubmit='return confirm(\"Are you sure?\")'>" . guard_csrf_field() . "<input type='hidden' name='id' value='" . (int)$row['id'] . "'><button type='submit'>Delete</button></form>
         </td>
     </tr>";

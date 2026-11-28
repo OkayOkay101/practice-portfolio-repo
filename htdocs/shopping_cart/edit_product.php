@@ -54,17 +54,17 @@ if (isset($_GET['id'])) {
 <body>
     <h1>Edit Product</h1>
 
-    <form action="edit_product.php?id=<?php echo $product['id']; ?>" method="POST">
+    <form action="edit_product.php?id=<?php echo htmlspecialchars((string)$product['id'], ENT_QUOTES, 'UTF-8'); ?>" method="POST">
         <?= guard_csrf_field() ?>
         <input type="hidden" name="action" value="edit">
         <label for="name">Product Name:</label>
-        <input type="text" id="name" name="name" value="<?php echo $product['name']; ?>" required>
+        <input type="text" id="name" name="name" value="<?php echo htmlspecialchars((string)$product['name'], ENT_QUOTES, 'UTF-8'); ?>" required>
         <br>
         <label for="price">Price:</label>
-        <input type="number" step="0.01" id="price" name="price" value="<?php echo $product['price']; ?>" required>
+        <input type="number" step="0.01" id="price" name="price" value="<?php echo htmlspecialchars((string)$product['price'], ENT_QUOTES, 'UTF-8'); ?>" required>
         <br>
         <label for="picture">Image Filename:</label>
-        <input type="text" id="picture" name="picture" value="<?php echo $product['picture']; ?>" required>
+        <input type="text" id="picture" name="picture" value="<?php echo htmlspecialchars((string)$product['picture'], ENT_QUOTES, 'UTF-8'); ?>" required>
         <br>
         <button type="submit">Update Product</button>
     </form>

@@ -38,19 +38,19 @@ $result = $conn->query($sql);
                 <tbody>
                     <?php while ($row = $result->fetch_assoc()) { ?>
                         <tr>
-                            <td><?= $row['id']; ?></td>
+                            <td><?= htmlspecialchars((string)$row['id'], ENT_QUOTES, 'UTF-8'); ?></td>
                             <td><?= htmlspecialchars($row['name_th']); ?></td>
                             <td><?= htmlspecialchars($row['name_en']); ?></td>
                             <td>
-                                <button class="btn toggle-visibility <?= $row['is_visible'] ? 'btn-success' : 'btn-danger'; ?>" 
-                                        data-id="<?= $row['id']; ?>">
-                                    <?= $row['is_visible'] ? '✅ แสดง' : '❌ ซ่อน'; ?>
+                                <button class="btn toggle-visibility <?= htmlspecialchars((string)$row['is_visible'], ENT_QUOTES, 'UTF-8') ? 'btn-success' : 'btn-danger'; ?>" 
+                                        data-id="<?= htmlspecialchars((string)$row['id'], ENT_QUOTES, 'UTF-8'); ?>">
+                                    <?= htmlspecialchars((string)$row['is_visible'], ENT_QUOTES, 'UTF-8') ? '✅ แสดง' : '❌ ซ่อน'; ?>
                                 </button>
                             </td>
                             <td>
-                                <button class="btn btn-info btn-sm view-details" data-id="<?= $row['id']; ?>">🔍 ดูรายละเอียด</button>
-                                <a href="edit.php?id=<?= $row['id']; ?>" class="btn btn-warning btn-sm">✏️ แก้ไข</a>
-                                <form method="post" action="delete.php" style="display:inline" onsubmit="return confirm('ยืนยันการลบสายพันธุ์นี้?');"><?= guard_csrf_field() ?><input type="hidden" name="id" value="<?= $row['id']; ?>"><button type="submit" class="btn btn-danger btn-sm">🗑️ ลบ</button></form>
+                                <button class="btn btn-info btn-sm view-details" data-id="<?= htmlspecialchars((string)$row['id'], ENT_QUOTES, 'UTF-8'); ?>">🔍 ดูรายละเอียด</button>
+                                <a href="edit.php?id=<?= htmlspecialchars((string)$row['id'], ENT_QUOTES, 'UTF-8'); ?>" class="btn btn-warning btn-sm">✏️ แก้ไข</a>
+                                <form method="post" action="delete.php" style="display:inline" onsubmit="return confirm('ยืนยันการลบสายพันธุ์นี้?');"><?= guard_csrf_field() ?><input type="hidden" name="id" value="<?= htmlspecialchars((string)$row['id'], ENT_QUOTES, 'UTF-8'); ?>"><button type="submit" class="btn btn-danger btn-sm">🗑️ ลบ</button></form>
                             </td>
                         </tr>
                     <?php } ?>

@@ -60,7 +60,7 @@ foreach ($products as $product) {
                     <td><?php echo htmlspecialchars($product['name']); ?></td>
                     <td><?php echo htmlspecialchars($product['price']); ?></td>
                     <td><?php echo $checkoutCart[$product['id']]; ?></td>
-                    <td><?php echo $product['price'] * $checkoutCart[$product['id']]; ?></td>
+                    <td><?php echo htmlspecialchars((string)$product['price'], ENT_QUOTES, 'UTF-8') * $checkoutCart[$product['id']]; ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

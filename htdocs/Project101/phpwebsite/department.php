@@ -59,11 +59,11 @@ $order = 1; //ให้เริ่มนับแถวจากเลข 1
         ?>
           <tr>
             <td><?php echo $order++; ?></td>
-            <td><?php echo $row["emp_title"]; ?></td>
-            <td><?php echo $row["emp_name"]; ?></td>
-            <td><?php echo $row["emp_surname"]; ?></td>
-            <td><?php echo $row["emp_tel"]; ?></td>
-            <td><?php echo $row["d_name"]; ?></td>
+            <td><?php echo htmlspecialchars((string)$row["emp_title"], ENT_QUOTES, 'UTF-8'); ?></td>
+            <td><?php echo htmlspecialchars((string)$row["emp_name"], ENT_QUOTES, 'UTF-8'); ?></td>
+            <td><?php echo htmlspecialchars((string)$row["emp_surname"], ENT_QUOTES, 'UTF-8'); ?></td>
+            <td><?php echo htmlspecialchars((string)$row["emp_tel"], ENT_QUOTES, 'UTF-8'); ?></td>
+            <td><?php echo htmlspecialchars((string)$row["d_name"], ENT_QUOTES, 'UTF-8'); ?></td>
           </tr>
         <?php } ?>
       </tbody>

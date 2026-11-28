@@ -60,7 +60,7 @@ CREATE TABLE `employee` (
   `emp_skill` text NOT NULL,
   `emp_tel` varchar(20) NOT NULL,
   `emp_user` varchar(20) NOT NULL,
-  `emp_pass` varchar(32) NOT NULL,
+  `emp_pass` varchar(255) NOT NULL,
   `emp_level` varchar(1) NOT NULL,
   `d_id` int(3) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;

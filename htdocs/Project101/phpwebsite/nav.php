@@ -26,7 +26,7 @@ require('dbconnect.php');
             //$count = mysqli_num_rows($result);
             while ($rowdepart = mysqli_fetch_assoc($resultdepart)) {
             ?>
-              <li><a class="dropdown-item" href="#"><?php echo $rowdepart["d_name"]; ?></a></li>
+              <li><a class="dropdown-item" href="#"><?php echo htmlspecialchars((string)$rowdepart["d_name"], ENT_QUOTES, 'UTF-8'); ?></a></li>
             <?php } ?>
           </ul>
         </li>

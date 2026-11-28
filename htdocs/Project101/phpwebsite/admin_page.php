@@ -31,10 +31,10 @@ if (!$_SESSION["emp_id"]) {
   <body>
     <div class="container">
       <h2>ยินดีต้อนรับผู้ดูแลระบบ</h2>
-      <p><i class='bx bx-user-voice'></i> สวัสดีคุณ <?php echo $row["emp_title"];
-                                                    echo $row["emp_name"];
+      <p><i class='bx bx-user-voice'></i> สวัสดีคุณ <?php echo htmlspecialchars((string)$row["emp_title"], ENT_QUOTES, 'UTF-8');
+                                                    echo htmlspecialchars((string)$row["emp_name"], ENT_QUOTES, 'UTF-8');
                                                     echo "&nbsp";
-                                                    echo $row["emp_surname"]; ?> <a href="logout.php" class="bth btn-danger btn-sm"><i class='bx bx-lock-open bx-flashing'></i> Log Out</a></p>
+                                                    echo htmlspecialchars((string)$row["emp_surname"], ENT_QUOTES, 'UTF-8'); ?> <a href="logout.php" class="bth btn-danger btn-sm"><i class='bx bx-lock-open bx-flashing'></i> Log Out</a></p>
       <table class="table table-bordered">
         <thead class="table-dark">
           <tr>
@@ -51,15 +51,15 @@ if (!$_SESSION["emp_id"]) {
         </thead>
         <tbody>
           <tr>
-            <td><?php echo $row["emp_title"]; ?></td>
-            <td><?php echo $row["emp_name"]; ?></td>
-            <td><?php echo $row["emp_surname"]; ?></td>
-            <td><?php echo $row["emp_birthday"]; ?></td>
-            <td><?php echo $row["emp_adr"]; ?></td>
-            <td><?php echo $row["emp_skill"]; ?></td>
-            <td><?php echo $row["emp_tel"]; ?></td>
+            <td><?php echo htmlspecialchars((string)$row["emp_title"], ENT_QUOTES, 'UTF-8'); ?></td>
+            <td><?php echo htmlspecialchars((string)$row["emp_name"], ENT_QUOTES, 'UTF-8'); ?></td>
+            <td><?php echo htmlspecialchars((string)$row["emp_surname"], ENT_QUOTES, 'UTF-8'); ?></td>
+            <td><?php echo htmlspecialchars((string)$row["emp_birthday"], ENT_QUOTES, 'UTF-8'); ?></td>
+            <td><?php echo htmlspecialchars((string)$row["emp_adr"], ENT_QUOTES, 'UTF-8'); ?></td>
+            <td><?php echo htmlspecialchars((string)$row["emp_skill"], ENT_QUOTES, 'UTF-8'); ?></td>
+            <td><?php echo htmlspecialchars((string)$row["emp_tel"], ENT_QUOTES, 'UTF-8'); ?></td>
             <!--แก้ไขข้อมูล-->
-            <td><a href="editformdata.php?emp_id=<?php echo $row["emp_id"] ?>" class="btn btn-success">แก้ไข</a></td>
+            <td><a href="editformdata.php?emp_id=<?php echo htmlspecialchars((string)$row["emp_id"], ENT_QUOTES, 'UTF-8') ?>" class="btn btn-success">แก้ไข</a></td>
           </tr>
         </tbody>
       </table>

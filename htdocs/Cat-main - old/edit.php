@@ -77,7 +77,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 </div>
 
                 <div class="mb-3 form-check">
-                    <input type="checkbox" class="form-check-input" name="is_visible" <?= $row['is_visible'] ? 'checked' : ''; ?>>
+                    <input type="checkbox" class="form-check-input" name="is_visible" <?= htmlspecialchars((string)$row['is_visible'], ENT_QUOTES, 'UTF-8') ? 'checked' : ''; ?>>
                     <label class="form-check-label">แสดงผลข้อมูล</label>
                 </div>
 

@@ -67,6 +67,48 @@ function p101_safe_level(string $level): string
     return $level === 'a' ? 'a' : 'u';
 }
 
+// Project101 passwords: old rows hold unsalted MD5 (32 hex). New hashes need
+// emp_pass VARCHAR(255) (see migrate_emp_pass.sql). Until that ALTER runs,
+// keep writing MD5 so a cut-off hash never locks anyone out.
+const P101_MODERN_MIN_LEN = 255;
+
+function p101_is_legacy(string $stored): bool
+{
+    return (bool)preg_match('/^[0-9a-f]{32}$/i', $stored);
+}
+
+function p101_verify_password(string $plain, string $stored): bool
+{
+    if (p101_is_legacy($stored)) {
+        return hash_equals(strtolower($stored), md5($plain));
+    }
+    if (str_starts_with($stored, '$')) {
+        return password_verify($plain, $stored);
+    }
+    return false;
+}
+
+function p101_hash_for_storage(string $plain, int $columnLen): string
+{
+    return $columnLen >= P101_MODERN_MIN_LEN ? password_hash($plain, PASSWORD_DEFAULT) : md5($plain);
+}
+
+function p101_should_upgrade(string $stored, int $columnLen): bool
+{
+    return $columnLen >= P101_MODERN_MIN_LEN
+        && (p101_is_legacy($stored) || password_needs_rehash($stored, PASSWORD_DEFAULT));
+}
+
+/** Length of employee.emp_pass in the current database (0 if unknown). */
+function p101_pass_column_len(mysqli $con): int
+{
+    $sql = "SELECT CHARACTER_MAXIMUM_LENGTH FROM INFORMATION_SCHEMA.COLUMNS
+            WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'employee' AND COLUMN_NAME = 'emp_pass'";
+    $res = mysqli_query($con, $sql);
+    $row = $res ? mysqli_fetch_row($res) : null;
+    return $row ? (int)$row[0] : 0;
+}
+
 // ---------- request handling ----------
 
 function guard_session(): void

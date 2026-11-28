@@ -96,14 +96,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['action']) && $_POST['a
     <ul>
         <?php while ($product = $result->fetch_assoc()): ?>
             <li>
-                <?php echo $product['name']; ?> - $<?php echo $product['price']; ?>
+                <?php echo htmlspecialchars((string)$product['name'], ENT_QUOTES, 'UTF-8'); ?> - $<?php echo htmlspecialchars((string)$product['price'], ENT_QUOTES, 'UTF-8'); ?>
                 <br>
-                <strong>Image:</strong> <?php echo $product['picture']; ?> <!-- Display image filename text -->
+                <strong>Image:</strong> <?php echo htmlspecialchars((string)$product['picture'], ENT_QUOTES, 'UTF-8'); ?> <!-- Display image filename text -->
                 <br>
-                <img src="images/<?php echo $product['picture']; ?>" alt="Product Image" width="100"> <!-- Display image thumbnail -->
+                <img src="images/<?php echo htmlspecialchars((string)$product['picture'], ENT_QUOTES, 'UTF-8'); ?>" alt="Product Image" width="100"> <!-- Display image thumbnail -->
                 <br>
-                <a href="edit_product.php?id=<?php echo $product['id']; ?>">Edit</a> | 
-                <form method="post" action="admin.php" style="display:inline" onsubmit="return confirm('Are you sure you want to delete this product?');"><?= guard_csrf_field() ?><input type="hidden" name="id" value="<?php echo $product['id']; ?>"><input type="hidden" name="action" value="delete"><button type="submit">Delete</button></form>
+                <a href="edit_product.php?id=<?php echo htmlspecialchars((string)$product['id'], ENT_QUOTES, 'UTF-8'); ?>">Edit</a> | 
+                <form method="post" action="admin.php" style="display:inline" onsubmit="return confirm('Are you sure you want to delete this product?');"><?= guard_csrf_field() ?><input type="hidden" name="id" value="<?php echo htmlspecialchars((string)$product['id'], ENT_QUOTES, 'UTF-8'); ?>"><input type="hidden" name="action" value="delete"><button type="submit">Delete</button></form>
             </li>
         <?php endwhile; ?>
     </ul>

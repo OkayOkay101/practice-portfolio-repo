@@ -45,9 +45,9 @@
             echo "<h4>✅ Basic Info</h4>";
             echo "<ul class='list-group mb-4'>";
             echo "<li class='list-group-item'><strong>Name:</strong> " . ucfirst($data['name']) . "</li>";
-            echo "<li class='list-group-item'><strong>Height:</strong> " . $data['height'] . "</li>";
-            echo "<li class='list-group-item'><strong>Weight:</strong> " . $data['weight'] . "</li>";
-            echo "<li class='list-group-item'><strong>Base Experience:</strong> " . $data['base_experience'] . "</li>";
+            echo "<li class='list-group-item'><strong>Height:</strong> " . htmlspecialchars((string)$data['height'], ENT_QUOTES, 'UTF-8') . "</li>";
+            echo "<li class='list-group-item'><strong>Weight:</strong> " . htmlspecialchars((string)$data['weight'], ENT_QUOTES, 'UTF-8') . "</li>";
+            echo "<li class='list-group-item'><strong>Base Experience:</strong> " . htmlspecialchars((string)$data['base_experience'], ENT_QUOTES, 'UTF-8') . "</li>";
             echo "</ul>";
 
             echo "<h4>📦 Full JSON Response</h4>";

@@ -25,7 +25,7 @@ if (basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'db.php') {
 
     if ($result->num_rows > 0) {
         while ($row = $result->fetch_assoc()) {
-            echo "ID: " . $row['id'] . " - Name (TH): " . $row['name_th'] . "<br>";
+            echo "ID: " . htmlspecialchars((string)$row['id'], ENT_QUOTES, 'UTF-8') . " - Name (TH): " . htmlspecialchars((string)$row['name_th'], ENT_QUOTES, 'UTF-8') . "<br>";
         }
     } else {
         echo "No data found in the table.";

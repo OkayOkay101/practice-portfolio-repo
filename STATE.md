@@ -4,14 +4,21 @@
 ปิดช่องโหว่ความปลอดภัยของแบบฝึกหัด PHP ที่เผยแพร่บน InfinityFree (`http://practice-portfolio.infinityfreeapp.com/`) และดูแลเอกสารให้ตรงกับโค้ด
 
 ## Open
-- รอผู้ใช้อนุมัติ `git push` commit รอบ 5 (security guard) และรอบ 4 ขึ้น GitHub (`OkayOkay101/practice-portfolio-repo`)
+- รอผู้ใช้อนุมัติ **force-push** ขึ้น GitHub (`OkayOkay101/practice-portfolio-repo`) เพราะประวัติถูกเขียนใหม่เพื่อลบ API key และ hash ของทุก commit เปลี่ยนแล้ว
+- ผู้ใช้ต้อง revoke key เดิมที่ผู้ให้บริการเอง (Alpha Vantage, key 32-hex ที่ไม่ได้ใช้, Firebase web key ของโปรเจกต์ `practicephp`) และตั้ง domain restriction ให้ Firebase key ตัวใหม่
+- ผู้ใช้ต้องรัน `htdocs/Project101/phpwebsite/migrate_emp_pass.sql` บน DB ของ InfinityFree เอง ก่อนรัน ระบบยังเก็บรหัสผ่านเป็น MD5 อยู่ แต่ไม่มีใครถูกล็อกออก
 - รอผู้ใช้อนุมัติอัปโหลดขึ้น InfinityFree ต้องอัปโหลด `_security/guard.php`, `.htaccess` และไฟล์ PHP ที่แก้ทั้งหมด ถ้าต้องการแก้ข้อมูลบนเว็บ ให้สร้าง `_security/admin.config.php` จาก `admin.config.example.php` บนเซิร์ฟเวอร์ ถ้าไม่สร้าง เว็บจะเป็นแบบอ่านอย่างเดียว
-- งานระดับ High ที่ยังค้าง: Stored XSS ใน `htdocs/Project101/phpwebsite/*` (มี `echo $row[...]` ที่ไม่ escape 54 จุด), MD5 ใน `emp_pass` และ API key ที่ยังใช้ได้อยู่ใน `htdocs/practicehtml/whatever3/jsfetch2-7.html` (ควร revoke key เหล่านี้)
+- งาน Medium/Low ที่ยังค้าง: `product-form.php` ยังไม่ตรวจไฟล์ด้วย `getimagesize()`, `updatedata.php` escape ซ้ำสองชั้น (ค่าที่มี `'` ถูกบันทึกเป็น `\'`), schema ไม่มี FK และ charset ไม่ตรงกัน
 
 ## In progress
 - ไม่มีงานค้าง
 
 ## Done
+- [x] **รอบ 6 (แก้ High, 2026-11-29):**
+  - [x] Escape ค่าจากฐานข้อมูลทุกจุดที่พิมพ์ออกหน้าเว็บ (143 บรรทัด ใน 30 ไฟล์) และ `myweb/index.php` เลิกแสดง password hash
+  - [x] เปลี่ยน MD5 เป็น `password_hash` แบบค่อยเป็นค่อยไป: login รับได้ทั้งสองแบบ และอัปเกรดให้เมื่อคอลัมน์กว้างพอ เพิ่ม `migrate_emp_pass.sql`, แก้ `mydata.sql` เป็น `VARCHAR(255)`, `chk.php` เรียก `session_regenerate_id` และ `exit`
+  - [x] แทนที่ API key 3 ตัวด้วย placeholder และเขียนประวัติ git ใหม่ทุก commit ด้วย `git filter-branch` สำรองไว้ใน `C:\Users\Smart\.claude\backups\` (ไฟล์ bundle)
+  - [x] เพิ่ม `_security/tests/high_test.php` และ ADR-0004
 - [x] **รอบ 5 (Security audit + แก้ Critical, 2026-11-29, สกิล `sql-code-review` / `adr-ops`):**
   - [x] ตรวจแล้วพบว่า query ทุกจุดใช้ prepared statement แต่หน้าที่เขียนข้อมูลไม่ตรวจ login, Project101 สร้าง admin เองได้ และลบข้อมูลผ่าน GET ได้โดยไม่มี CSRF
   - [x] เพิ่ม `_security/guard.php`: ให้ admin login ด้วย `password_hash` และ session, ไม่มี config = บล็อกการเขียนทั้งหมด, ตรวจ CSRF token, เพิ่ม role ของ Project101

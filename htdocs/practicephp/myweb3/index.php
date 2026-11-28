@@ -43,7 +43,7 @@ $result = $conn->query($sql);
 if ($result->num_rows > 0) {
   // output data of each row
   while($row = $result->fetch_assoc()) {
-    echo "ID: " . $row["id"]. " - Username: " . $row["username"]. " - Password: " . $row["password"]. " - Email: " . $row["email"]. " - Magic Number: " . $row["magicnumber"]. "<br>";
+    echo "ID: " . htmlspecialchars((string)$row["id"], ENT_QUOTES, 'UTF-8'). " - Username: " . htmlspecialchars((string)$row["username"], ENT_QUOTES, 'UTF-8'). " - Password: " . htmlspecialchars((string)$row["password"], ENT_QUOTES, 'UTF-8'). " - Email: " . htmlspecialchars((string)$row["email"], ENT_QUOTES, 'UTF-8'). " - Magic Number: " . htmlspecialchars((string)$row["magicnumber"], ENT_QUOTES, 'UTF-8'). "<br>";
   }
 } else {
   echo "0 results";

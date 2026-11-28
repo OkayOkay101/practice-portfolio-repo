@@ -72,8 +72,8 @@ $cartItems = isset($_SESSION['cart']) ? $_SESSION['cart'] : [];
                 <!-- Display Product Image -->
                 <img src="images/<?php echo htmlspecialchars($product['picture']); ?>" class="product-image" alt="<?php echo htmlspecialchars($product['name']); ?>">
 
-                <?php echo $product['name']; ?> - $<?php echo $product['price']; ?> 
-                <a href="index.php?action=add&id=<?php echo $product['id']; ?>">Add to Cart</a>
+                <?php echo htmlspecialchars((string)$product['name'], ENT_QUOTES, 'UTF-8'); ?> - $<?php echo htmlspecialchars((string)$product['price'], ENT_QUOTES, 'UTF-8'); ?> 
+                <a href="index.php?action=add&id=<?php echo htmlspecialchars((string)$product['id'], ENT_QUOTES, 'UTF-8'); ?>">Add to Cart</a>
             </li>
         <?php endwhile; ?>
     </ul>
@@ -96,10 +96,10 @@ $cartItems = isset($_SESSION['cart']) ? $_SESSION['cart'] : [];
             ?>
             <li>
                 <img src="images/<?php echo htmlspecialchars($product['picture']); ?>" class="product-image" alt="<?php echo htmlspecialchars($product['name']); ?>"> <!-- Product image -->
-                <?php echo $product['name']; ?> x 
-                <input type="number" name="quantity[<?php echo $product['id']; ?>]" value="<?php echo $quantity; ?>" min="1">
-                - $<?php echo $product['price'] * $quantity; ?>
-                <a href="index.php?action=remove&id=<?php echo $product['id']; ?>">Remove</a> <!-- Remove button -->
+                <?php echo htmlspecialchars((string)$product['name'], ENT_QUOTES, 'UTF-8'); ?> x 
+                <input type="number" name="quantity[<?php echo htmlspecialchars((string)$product['id'], ENT_QUOTES, 'UTF-8'); ?>]" value="<?php echo $quantity; ?>" min="1">
+                - $<?php echo htmlspecialchars((string)$product['price'], ENT_QUOTES, 'UTF-8') * $quantity; ?>
+                <a href="index.php?action=remove&id=<?php echo htmlspecialchars((string)$product['id'], ENT_QUOTES, 'UTF-8'); ?>">Remove</a> <!-- Remove button -->
             </li>
             <?php 
                     endif;

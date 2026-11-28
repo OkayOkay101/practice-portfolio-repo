@@ -33,11 +33,11 @@ if (isset($data['message']) && $data['message'] === 'Not Found') {
     exit;
 }
 echo "<h2>GitHub User Info</h2>";
-echo "Username: " . $data['login'] . "<br>";
+echo "Username: " . htmlspecialchars((string)$data['login'], ENT_QUOTES, 'UTF-8') . "<br>";
 echo "Name: " . ($data['name'] ?? "N/A") . "<br>";
 echo "Bio: " . ($data['bio'] ?? "N/A") . "<br>";
-echo "Public Repos: " . $data['public_repos'] . "<br>";
-echo "Followers: " . $data['followers'] . "<br>";
-echo "Profile: <a href='" . $data['html_url'] . "'>" . $data['html_url'] . "</a>";
+echo "Public Repos: " . htmlspecialchars((string)$data['public_repos'], ENT_QUOTES, 'UTF-8') . "<br>";
+echo "Followers: " . htmlspecialchars((string)$data['followers'], ENT_QUOTES, 'UTF-8') . "<br>";
+echo "Profile: <a href='" . htmlspecialchars((string)$data['html_url'], ENT_QUOTES, 'UTF-8') . "'>" . htmlspecialchars((string)$data['html_url'], ENT_QUOTES, 'UTF-8') . "</a>";
 } 
 ?>

@@ -30,7 +30,7 @@ $row = mysqli_fetch_assoc($result);
     <hr>
     <form action="updatedata.php" method="POST">
         <?= guard_csrf_field() ?>
-      <input type="hidden" value="<?php echo $row["emp_id"]; ?>" name="emp_id">
+      <input type="hidden" value="<?php echo htmlspecialchars((string)$row["emp_id"], ENT_QUOTES, 'UTF-8'); ?>" name="emp_id">
       <div class="form-group col-6">
         <label for="emp_title">คำนำหน้า :</label>
         <select name="emp_title" class="form-control" required>
@@ -47,27 +47,27 @@ $row = mysqli_fetch_assoc($result);
         <div>
           <div class="form-group">
             <label for="emp_name">ชื่อ :</label>
-            <input type="text" name="emp_name" class="form-control" value="<?php echo $row["emp_name"]; ?>">
+            <input type="text" name="emp_name" class="form-control" value="<?php echo htmlspecialchars((string)$row["emp_name"], ENT_QUOTES, 'UTF-8'); ?>">
           </div>
           <div class="form-group">
             <label for="emp_surname">นามสกุล :</label>
-            <input type="text" name="emp_surname" class="form-control" value="<?php echo $row["emp_surname"]; ?>">
+            <input type="text" name="emp_surname" class="form-control" value="<?php echo htmlspecialchars((string)$row["emp_surname"], ENT_QUOTES, 'UTF-8'); ?>">
           </div>
           <div class="form-group">
             <label for="emp_birthday">วันเดือนปีเกิด :</label>
-            <input type="date" name="emp_birthday" class="form-control" value="<?php echo $row["emp_birthday"]; ?>">
+            <input type="date" name="emp_birthday" class="form-control" value="<?php echo htmlspecialchars((string)$row["emp_birthday"], ENT_QUOTES, 'UTF-8'); ?>">
           </div>
           <div class="form-group">
             <label for="emp_adr">ที่อยู่ปัจจุบัน :</label>
-            <textarea name="emp_adr" class="form-control"><?php echo $row["emp_adr"]; ?></textarea>
+            <textarea name="emp_adr" class="form-control"><?php echo htmlspecialchars((string)$row["emp_adr"], ENT_QUOTES, 'UTF-8'); ?></textarea>
           </div>
           <div class="form-group">
             <label for="emp_skill">ทักษะความสามารถ :</label>
-            <textarea name="emp_skill" class="form-control"><?php echo $row["emp_skill"]; ?></textarea>
+            <textarea name="emp_skill" class="form-control"><?php echo htmlspecialchars((string)$row["emp_skill"], ENT_QUOTES, 'UTF-8'); ?></textarea>
           </div>
           <div class="form-group">
             <label for="emp_tel">เบอร์โทรศัพท์ :</label>
-            <input type="tel" name="emp_tel" class="form-control" value="<?php echo $row["emp_tel"]; ?>">
+            <input type="tel" name="emp_tel" class="form-control" value="<?php echo htmlspecialchars((string)$row["emp_tel"], ENT_QUOTES, 'UTF-8'); ?>">
           </div>
           <div class="my-3">
             <input type="submit" value="แก้ไขข้อมูล" class="btn btn-success">
