@@ -2,7 +2,7 @@
 
 A searchable portfolio of web practice exercises and mini-projects in HTML, JavaScript, and PHP/MySQL.
 
-[ภาษาไทย](README_TH.md) · [Live Demo (InfinityFree)](http://practice-portfolio.infinityfreeapp.com/) · [Repository (GitHub)](https://github.com/OkayOkay101/practice-portfolio-repo)
+[English](README.md) | [ภาษาไทย](README_TH.md) · [Live Demo (InfinityFree)](http://practice-portfolio.infinityfreeapp.com/) · [Repository (GitHub)](https://github.com/OkayOkay101/practice-portfolio-repo)
 
 ![Portfolio overview](docs/images/portfolio-overview.png)
 ![Portfolio project filters](docs/images/portfolio-projects.png)
