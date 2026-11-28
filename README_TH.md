@@ -2,7 +2,7 @@
 
 คลังรวมแบบฝึกหัดและมินิโปรเจกต์พัฒนาเว็บด้วย HTML, JavaScript และ PHP/MySQL พร้อมหน้าค้นหาและกรองแบบฝึกหัด
 
-[English](README.md) · [เว็บจริง (InfinityFree)](http://practice-portfolio.infinityfreeapp.com/) · [ซอร์สโค้ด (GitHub)](https://github.com/OkayOkay101/practice-portfolio-repo)
+[English](README.md) | [ภาษาไทย](README_TH.md) · [เว็บจริง (InfinityFree)](http://practice-portfolio.infinityfreeapp.com/) · [ซอร์สโค้ด (GitHub)](https://github.com/OkayOkay101/practice-portfolio-repo)
 
 ![ภาพรวมหน้า Portfolio](docs/images/portfolio-overview.png)
 ![ตัวกรองโปรเจกต์ใน Portfolio](docs/images/portfolio-projects.png)
