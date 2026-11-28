@@ -8,12 +8,19 @@
 - ผู้ใช้ต้อง revoke key เดิมที่ผู้ให้บริการเอง (Alpha Vantage, key 32-hex ที่ไม่ได้ใช้, Firebase web key ของโปรเจกต์ `practicephp`) และตั้ง domain restriction ให้ Firebase key ตัวใหม่
 - ผู้ใช้ต้องรัน `htdocs/Project101/phpwebsite/migrate_emp_pass.sql` บน DB ของ InfinityFree เอง ก่อนรัน ระบบยังเก็บรหัสผ่านเป็น MD5 อยู่ แต่ไม่มีใครถูกล็อกออก
 - รอผู้ใช้อนุมัติอัปโหลดขึ้น InfinityFree ต้องอัปโหลด `_security/guard.php`, `.htaccess` และไฟล์ PHP ที่แก้ทั้งหมด ถ้าต้องการแก้ข้อมูลบนเว็บ ให้สร้าง `_security/admin.config.php` จาก `admin.config.example.php` บนเซิร์ฟเวอร์ ถ้าไม่สร้าง เว็บจะเป็นแบบอ่านอย่างเดียว
-- งาน Medium/Low ที่ยังค้าง: `product-form.php` ยังไม่ตรวจไฟล์ด้วย `getimagesize()`, `updatedata.php` escape ซ้ำสองชั้น (ค่าที่มี `'` ถูกบันทึกเป็น `\'`), schema ไม่มี FK และ charset ไม่ตรงกัน
+- งาน Medium/Low ที่ยังค้าง: schema ไม่มี FK และ charset ไม่ตรงกัน (ต้องขออนุมัติก่อน เพราะเป็นการเปลี่ยนโครงสร้างฐานข้อมูล)
+- รอผู้ใช้ให้ข้อมูล/ยืนยันก่อน sync ขึ้น InfinityFree: วิธีเข้าถึง (FTP/File Manager) และให้ผู้ใช้ล็อกอินเอง (ไม่มีรหัสผ่านในงานนี้)
 
 ## In progress
 - ไม่มีงานค้าง
 
 ## Done
+- [x] **รอบ 7 (งาน Medium ที่ค้าง, 2026-11-29):**
+  - [x] `htdocs/Project101/phpwebsite/updatedata.php`: เลิก escape ซ้ำก่อน prepared statement (ค่าที่มี `'` ไม่ถูกบันทึกเป็น `\'` อีกต่อไป)
+  - [x] `htdocs/Project102/php.shoppingweb/product-form.php`: ตรวจ `UPLOAD_ERR_OK`, `is_uploaded_file()`, `getimagesize()` + MIME; ย้ายไฟล์ก่อน INSERT และลบไฟล์ถ้า INSERT ไม่สำเร็จ
+  - [x] เพิ่ม `_security/tests/missing_work_test.php` (เห็น FAIL ก่อนแก้ แล้ว PASS หลังแก้)
+  - [x] ผ่าน: `missing_work_test`, `forms_test`, `high_test`, `guard_test` (รันด้วย `php:8.3-cli` ใน Docker) และ `php -l` ไฟล์ที่แก้
+  - [ ] ยังไม่ได้รัน `endpoints_test.php` และ `flow_test.php` (ต้องเปิด server ก่อน)
 - [x] **รอบ 6 (แก้ High, 2026-11-29):**
   - [x] Escape ค่าจากฐานข้อมูลทุกจุดที่พิมพ์ออกหน้าเว็บ (143 บรรทัด ใน 30 ไฟล์) และ `myweb/index.php` เลิกแสดง password hash
   - [x] เปลี่ยน MD5 เป็น `password_hash` แบบค่อยเป็นค่อยไป: login รับได้ทั้งสองแบบ และอัปเกรดให้เมื่อคอลัมน์กว้างพอ เพิ่ม `migrate_emp_pass.sql`, แก้ `mydata.sql` เป็น `VARCHAR(255)`, `chk.php` เรียก `session_regenerate_id` และ `exit`
