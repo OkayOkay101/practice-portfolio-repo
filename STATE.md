@@ -1,27 +1,26 @@
 # STATE — practice-portfolio-repo
 
 ## Goal
-ตรวจสอบช่องโหว่ความปลอดภัย (Penetration Test / Static & Live Audit) ทั้งในเครื่องและบน InfinityFree และแก้ไขจุดอ่อนแอทั้งหมดให้เรียบร้อย
+ปรับปรุงเอกสารของโปรเจกต์ `practice-portfolio-repo` ด้วยสกิล `documentation-and-adrs` พร้อมเพิ่มลิงก์ไปยังเว็บจริงบน InfinityFree (`http://practice-portfolio.infinityfreeapp.com/`)
 
 ## Open
-- ไม่มีงานค้าง
+- รอการยืนยันจากผู้ใช้หากต้องการ `git push` เอกสารชุดใหม่ขึ้น GitHub (`OkayOkay101/practice-portfolio-repo`)
 
 ## In progress
 - ไม่มีงานค้าง
 
 ## Done
-- [x] **รอบ 1 (ก่อนหน้า):** สร้าง `.htaccess` (`Options -Indexes`, บล็อก `.sql/.bat/.md/.log/.env/.gitignore`, Security Headers) และแก้ SQLi/XSS/File Upload/`display_errors` ใน `Cat-main/`, `web101/`, `Project101/`, `Project102/`
-- [x] **รอบ 2 (Pen-Test & Hardening ล่าสุด):**
-  - [x] ลบ Hardcoded Secrets: Gmail App Password ใน `htdocs/practicephp/myweb3/emailsend.php`, Brevo SMTP Password (+ ปิด `SMTPDebug = 0`) ใน `htdocs/practicephp/myweb3/send_email.php`, และ `ipinfo.io` token ใน `htdocs/practicehtml/whatever3/jsfetch4.html`
-  - [x] แก้ SQL Injection + Stored XSS เป็น Prepared Statements (`prepare` / `bind_param`) + `htmlspecialchars(..., ENT_QUOTES, 'UTF-8')` + `exit;` ใน `htdocs/practicehtml/whatever5/{edit,mainpage,save}.php` และ `htdocs/practicephp/myweb/edit.php`
-  - [x] แก้ Reflected XSS (`$_SERVER['PHP_SELF']` / `HTTP_USER_AGENT`) ด้วย `htmlspecialchars()` ใน `htdocs/2567webapp/php.ConditionStatement1/{globalvar,phprequest}.php` และ `htdocs/array3/php.ConditionStatement/{globalvar,phprequest}.php`
-  - [x] ปรับปรุง File Upload ใน `htdocs/practicephp/myweb2/upload.php` (ตรวจ `POST` + `UPLOAD_ERR_OK`, allowlist นามสกุล, `getimagesize()`, สุ่มชื่อไฟล์ด้วย `uniqid('img_', true)`)
-  - [x] เสริม `.htaccess` บล็อกไฟล์ขึ้นต้นด้วย `.` (`.htaccess`, `.git`), `*.bak`, `*.swp`, `portfolio-router.php` และเพิ่ม `Permissions-Policy` header
-  - [x] ตรวจ `php -l` ครบทั้ง 11 ไฟล์ PHP ที่แก้ (0 errors) และรัน static security scan ซ้ำไม่พบ Hardcoded Secrets / direct SQLi / `PHP_SELF` XSS ค้างอยู่
-  - [x] อัปโหลดไฟล์ที่แก้ไขทั้งหมด 13 ตำแหน่ง (10 ไฟล์) ขึ้น InfinityFree (`filemanager.ai`) ครบทั้ง 8 โฟลเดอร์และทดสอบบนเว็บจริงผ่านแล้ว
+- [x] **รอบ 3 (Documentation & ADRs):**
+  - [x] แก้ไข documentation drift ใน `README.md` (อัปเดตจำนวนไฟล์ที่ติดตามใน Git เป็น 314 ไฟล์ พร้อมสรุปโครงสร้างโปรเจกต์, การรันในเครื่อง, การ deploy บน InfinityFree และลิงก์ไปยัง [http://practice-portfolio.infinityfreeapp.com/](http://practice-portfolio.infinityfreeapp.com/) กับ GitHub)
+  - [x] สร้าง `docs/adr/README.md` (ดัชนี ADR)
+  - [x] สร้าง `docs/adr/0001-local-php-router-code-panel.md` (บันทึกเหตุผลการใช้ `portfolio-router.php` แทรกแผงคำอธิบายแบบไม่แก้ไฟล์ต้นฉบับ)
+  - [x] สร้าง `docs/adr/0002-security-hardening-and-infinityfree-htaccess.md` (บันทึกการตั้งค่า `.htaccess` และมาตรการความปลอดภัยบน InfinityFree)
+  - [x] ตรวจสอบลิงก์ภายในไฟล์ Markdown ทั้งหมดด้วยสคริปต์แล้ว (ผ่านทุกไฟล์)
+- [x] **รอบ 1–2 (ก่อนหน้า):** สร้าง `.htaccess`, แก้ SQLi/XSS/File Upload/Hardcoded Secrets และอัปโหลดขึ้น InfinityFree (`http://practice-portfolio.infinityfreeapp.com/`) ผ่านแล้ว
 
 ## Files
-- Updated: `.htaccess`, `htdocs/practicephp/myweb/edit.php`, `htdocs/practicephp/myweb2/upload.php`, `htdocs/practicephp/myweb3/{emailsend,send_email}.php`, `htdocs/practicehtml/whatever3/jsfetch4.html`, `htdocs/practicehtml/whatever5/{edit,mainpage,save}.php`, `htdocs/2567webapp/php.ConditionStatement1/{globalvar,phprequest}.php`, `htdocs/array3/php.ConditionStatement/{globalvar,phprequest}.php`, `STATE.md`
+- Updated: `README.md`, `STATE.md`
+- Created: `docs/adr/README.md`, `docs/adr/0001-local-php-router-code-panel.md`, `docs/adr/0002-security-hardening-and-infinityfree-htaccess.md`
 
 ## How to check
 - `http://practice-portfolio.infinityfreeapp.com/` -> 200 OK (มี Security Headers: `X-Content-Type-Options`, `X-Frame-Options`, `X-XSS-Protection`, `Referrer-Policy`)
