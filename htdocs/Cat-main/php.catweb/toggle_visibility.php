@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../../_security/guard.php'; guard_require_admin(); guard_require_post(); ?>
 <?php
 include 'db.php';
 

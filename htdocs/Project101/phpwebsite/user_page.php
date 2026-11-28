@@ -1,5 +1,6 @@
+<?php require_once __DIR__ . '/../../../_security/guard.php'; guard_session(); ?>
 <?php
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) { session_start(); }
 require("dbconnect.php");
 if ($_SESSION['emp_level'] != "u") {
   echo "<center>หน้าสำหรับผู้ใช้งานระบบ <a href=login.php>กรุณาเข้าสู่ระบบก่อน</a></center>";
@@ -61,7 +62,7 @@ if (!$_SESSION["emp_id"]) {
             <td><?php echo $row["emp_tel"]; ?></td>
             <!--แก้ไขข้อมูล-->
             <td><a href="editformdata.php?emp_id=<?php echo $row["emp_id"] ?>" class="btn btn-success">แก้ไข</a></td>
-            <td><a href="deletedata.php?id=<?php echo $row["emp_id"]; ?>" class="btn btn-danger btn-sm" onclick="return confirm('คุณต้องการลบข้อมูลนี้หรือไม่?');">ลบ</a></td>
+            <td><form method="post" action="deletedata.php" style="display:inline" onsubmit="return confirm('คุณต้องการลบข้อมูลนี้หรือไม่?');"><?= guard_csrf_field() ?><input type="hidden" name="id" value="<?php echo $row["emp_id"]; ?>"><button type="submit" class="btn btn-danger btn-sm">ลบ</button></form></td>
           </tr>
         </tbody>
       </table>

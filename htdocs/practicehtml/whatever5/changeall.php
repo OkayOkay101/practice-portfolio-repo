@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../../_security/guard.php'; guard_require_admin(); ?>
 <?php
 // ✅ Replace with your actual InfinityFree MySQL credentials
 $servername = "sql209.infinityfree.com"; // From your control panel

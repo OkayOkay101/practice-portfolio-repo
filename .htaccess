@@ -2,7 +2,7 @@
 Options -Indexes
 
 # Block direct web access to sensitive/non-web files and hidden files
-<FilesMatch "(^\.|\.(sql|bat|md|log|env|gitignore|bak|swp)$|portfolio-router\.php$)">
+<FilesMatch "(^\.|\.(sql|bat|md|log|env|gitignore|bak|swp)$|portfolio-router\.php$|^admin\.config(\.example)?\.php$|_test\.php$)">
     Require all denied
 </FilesMatch>
 

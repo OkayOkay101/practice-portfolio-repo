@@ -1,5 +1,6 @@
+<?php require_once __DIR__ . '/../../_security/guard.php'; guard_require_admin(); if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') { guard_require_post(); } ?>
 <?php
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) { session_start(); }
 include('db.php'); // Include the database connection file
 
 // Check if the product ID is set
@@ -54,6 +55,7 @@ if (isset($_GET['id'])) {
     <h1>Edit Product</h1>
 
     <form action="edit_product.php?id=<?php echo $product['id']; ?>" method="POST">
+        <?= guard_csrf_field() ?>
         <input type="hidden" name="action" value="edit">
         <label for="name">Product Name:</label>
         <input type="text" id="name" name="name" value="<?php echo $product['name']; ?>" required>

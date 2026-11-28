@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../../_security/guard.php'; p101_require_edit((int)($_POST['emp_id'] ?? 0)); guard_require_post(); ?>
 <?php
 require('dbconnect.php');
 

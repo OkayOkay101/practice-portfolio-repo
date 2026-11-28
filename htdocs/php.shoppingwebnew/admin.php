@@ -1,7 +1,8 @@
+<?php require_once __DIR__ . '/../../_security/guard.php'; guard_require_admin(); if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') { guard_require_post(); } ?>
 
 
 <?php
-session_start();
+if (session_status() !== PHP_SESSION_ACTIVE) { session_start(); }
 include('db.php'); // Include the database connection file
 
 // Check if the user is an admin (you can improve this with a more secure login system)
@@ -12,8 +13,8 @@ $sql = "SELECT * FROM products";
 $result = $conn->query($sql);
 
 // Handle the delete action
-if (isset($_GET['action']) && $_GET['action'] == 'delete' && isset($_GET['id'])) {
-    $productId = $_GET['id'];
+if (isset($_POST['action']) && $_POST['action'] == 'delete' && isset($_POST['id'])) {
+    $productId = (int)$_POST['id'];
 
     // Delete the product from the database
     $deleteSql = "DELETE FROM products WHERE id = ?";
@@ -77,6 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['action']) && $_POST['a
 
     <h2>Add New Product</h2>
     <form action="admin.php" method="POST">
+        <?= guard_csrf_field() ?>
         <input type="hidden" name="action" value="add">
         <label for="name">Product Name:</label>
         <input type="text" id="name" name="name" required>
@@ -101,7 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['action']) && $_POST['a
                 <img src="images/<?php echo $product['picture']; ?>" alt="Product Image" width="100"> <!-- Display image thumbnail -->
                 <br>
                 <a href="edit_product.php?id=<?php echo $product['id']; ?>">Edit</a> | 
-                <a href="admin.php?action=delete&id=<?php echo $product['id']; ?>" onclick="return confirm('Are you sure you want to delete this product?')">Delete</a>
+                <form method="post" action="admin.php" style="display:inline" onsubmit="return confirm('Are you sure you want to delete this product?');"><?= guard_csrf_field() ?><input type="hidden" name="id" value="<?php echo $product['id']; ?>"><input type="hidden" name="action" value="delete"><button type="submit">Delete</button></form>
             </li>
         <?php endwhile; ?>
     </ul>

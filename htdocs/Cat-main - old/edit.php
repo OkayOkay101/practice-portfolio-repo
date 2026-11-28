@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../_security/guard.php'; guard_require_admin(); if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') { guard_require_post(); } ?>
 <?php
 include 'db.php';
 
@@ -40,6 +41,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <div class="card shadow-sm">
         <div class="card-body">
             <form method="post">
+                <?= guard_csrf_field() ?>
                 <div class="mb-3">
                     <label class="form-label">ชื่อสายพันธุ์ (ภาษาไทย)</label>
                     <input type="text" class="form-control" name="name_th" value="<?= htmlspecialchars($row['name_th']); ?>" required>

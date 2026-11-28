@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../../_security/guard.php'; p101_require_edit((int)($_GET['emp_id'] ?? 0)); ?>
 <?php
 require('dbconnect.php');
 
@@ -28,6 +29,7 @@ $row = mysqli_fetch_assoc($result);
     <h2 class="text-left">แก้ไขข้อมูลพนักงาน</h2>
     <hr>
     <form action="updatedata.php" method="POST">
+        <?= guard_csrf_field() ?>
       <input type="hidden" value="<?php echo $row["emp_id"]; ?>" name="emp_id">
       <div class="form-group col-6">
         <label for="emp_title">คำนำหน้า :</label>

@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../../_security/guard.php'; p101_require_manage(); guard_require_post(); ?>
 <?php
 //เชื่อมต่อฐานข้อมูล
 require('dbconnect.php');
@@ -12,7 +13,7 @@ $emp_skill = $_POST["emp_skill"] ?? '';
 $emp_tel = $_POST["emp_tel"] ?? '';
 $emp_user = $_POST["emp_user"] ?? '';
 $emp_pass = md5($_POST["emp_pass"] ?? '');
-$emp_level = $_POST["emp_level"] ?? 'u';
+$emp_level = p101_safe_level((string)($_POST["emp_level"] ?? 'u')); // only 'a' or 'u'; only admins reach this page
 
 //บันทึกข้อมูลด้วย Prepared Statement
 $stmt = mysqli_prepare($con, "INSERT INTO employee(emp_title,emp_name,emp_surname,emp_birthday,emp_adr,emp_skill,emp_tel,emp_user,emp_pass,emp_level) VALUES(?,?,?,?,?,?,?,?,?,?)");

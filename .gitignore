@@ -11,3 +11,6 @@ Thumbs.db
 *.zip
 *.rar
 *.exe
+
+# Local admin credentials for _security/guard.php
+_security/admin.config.php

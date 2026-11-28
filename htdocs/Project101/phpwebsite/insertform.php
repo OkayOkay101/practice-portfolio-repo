@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../../_security/guard.php'; p101_require_manage(); ?>
 <!doctype html>
 <html lang="en">
 
@@ -26,6 +27,7 @@
     <h2 class="text-center">บันทึกข้อมูลพนักงาน</h2>
     <hr>
     <form action="insertdata.php" method="POST" class="form-signin">
+        <?= guard_csrf_field() ?>
       <div class="form-group">
         <label for="emp_title">คำนำหน้า :</label>
         <select name="emp_title" class="form-control" required>

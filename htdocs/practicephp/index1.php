@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../_security/guard.php'; guard_session(); if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') { guard_require_admin(); guard_require_post(); } ?>
 <?php
 $servername = "localhost";
 $username = "root";
@@ -25,6 +26,7 @@ echo "Connected successfully";
 <body>
     
     <form method="POST">
+        <?= guard_csrf_field() ?>
     <button type="submit" name="doit">DO IT</button>
     </form>
 </body>

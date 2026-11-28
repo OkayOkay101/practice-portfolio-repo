@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../../_security/guard.php'; guard_session(); ?>
 <?php
 require('dbconnect.php');
 $sql = "SELECT * FROM employee"; //เลือกข้อมูลจากตาราง employee ออกมาแสดง
@@ -28,6 +29,7 @@ $order = 1; //ให้เริ่มนับแถวจากเลข 1
     ?>
     <h1 class="text-center mt-3">รายชื่อพนักงานทั้งหมด</h1>
     <form action="searchdata.php" class="form-group my-3" method="POST">
+        <?= guard_csrf_field() ?>
       <div class="row">
         <div class="col-6">
           <input type="text" placeholder="กรอกชื่อหรือนามสกุลที่ต้องการค้น" class="form-control" name="emp_data" required>
@@ -69,7 +71,7 @@ $order = 1; //ให้เริ่มนับแถวจากเลข 1
               <!-- ปุ่มแก้ไข -->
               <a href="editformdata.php?id=<?php echo $row["emp_id"]; ?>" class="btn btn-warning btn-sm">แก้ไข</a>
               <!-- ปุ่มลบ -->
-              <a href="deletedata.php?id=<?php echo $row["emp_id"]; ?>" class="btn btn-danger btn-sm" onclick="return confirm('คุณต้องการลบข้อมูลนี้หรือไม่?');">ลบ</a>
+              <form method="post" action="deletedata.php" style="display:inline" onsubmit="return confirm('คุณต้องการลบข้อมูลนี้หรือไม่?');"><?= guard_csrf_field() ?><input type="hidden" name="id" value="<?php echo $row["emp_id"]; ?>"><button type="submit" class="btn btn-danger btn-sm">ลบ</button></form>
             </td>
 
           </tr>

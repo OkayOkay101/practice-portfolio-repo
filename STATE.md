@@ -1,15 +1,24 @@
 # STATE — practice-portfolio-repo
 
 ## Goal
-ปรับปรุงเอกสารของโปรเจกต์ `practice-portfolio-repo` ด้วยสกิล `documentation-and-adrs` พร้อมเพิ่มลิงก์ไปยังเว็บจริงบน InfinityFree (`http://practice-portfolio.infinityfreeapp.com/`)
+ปิดช่องโหว่ความปลอดภัยของแบบฝึกหัด PHP ที่เผยแพร่บน InfinityFree (`http://practice-portfolio.infinityfreeapp.com/`) และดูแลเอกสารให้ตรงกับโค้ด
 
 ## Open
-- รอการยืนยันจากผู้ใช้หากต้องการ `git push` เอกสารชุดใหม่ขึ้น GitHub (`OkayOkay101/practice-portfolio-repo`)
+- รอผู้ใช้อนุมัติ `git push` commit รอบ 5 (security guard) และรอบ 4 ขึ้น GitHub (`OkayOkay101/practice-portfolio-repo`)
+- รอผู้ใช้อนุมัติอัปโหลดขึ้น InfinityFree ต้องอัปโหลด `_security/guard.php`, `.htaccess` และไฟล์ PHP ที่แก้ทั้งหมด ถ้าต้องการแก้ข้อมูลบนเว็บ ให้สร้าง `_security/admin.config.php` จาก `admin.config.example.php` บนเซิร์ฟเวอร์ ถ้าไม่สร้าง เว็บจะเป็นแบบอ่านอย่างเดียว
+- งานระดับ High ที่ยังค้าง: Stored XSS ใน `htdocs/Project101/phpwebsite/*` (มี `echo $row[...]` ที่ไม่ escape 54 จุด), MD5 ใน `emp_pass` และ API key ที่ยังใช้ได้อยู่ใน `htdocs/practicehtml/whatever3/jsfetch2-7.html` (ควร revoke key เหล่านี้)
 
 ## In progress
 - ไม่มีงานค้าง
 
 ## Done
+- [x] **รอบ 5 (Security audit + แก้ Critical, 2026-11-29, สกิล `sql-code-review` / `adr-ops`):**
+  - [x] ตรวจแล้วพบว่า query ทุกจุดใช้ prepared statement แต่หน้าที่เขียนข้อมูลไม่ตรวจ login, Project101 สร้าง admin เองได้ และลบข้อมูลผ่าน GET ได้โดยไม่มี CSRF
+  - [x] เพิ่ม `_security/guard.php`: ให้ admin login ด้วย `password_hash` และ session, ไม่มี config = บล็อกการเขียนทั้งหมด, ตรวจ CSRF token, เพิ่ม role ของ Project101
+  - [x] เพิ่ม guard ใน 50 ไฟล์, ใส่ CSRF field ในทุกฟอร์ม POST, เปลี่ยนลิงก์ลบเป็นฟอร์ม POST, AJAX toggle ส่ง token, `insertdata.php` ใช้ `p101_safe_level()`
+  - [x] `.htaccess` บล็อก `admin.config*.php` และ `*_test.php`, `.gitignore` ไม่เก็บ `admin.config.php`
+  - [x] สร้าง ADR-0003 และเพิ่มในดัชนี ADR-0003 ยังแก้ข้อความใน ADR-0002 ที่บอกว่ามี secret ใน `b12c47b` (ตรวจแล้วพบแค่ placeholder)
+- [x] **รอบ 4 และก่อนหน้า:** ดูรายละเอียดด้านล่าง
 - [x] **รอบ 4 (`github-docs` Bilingual README + Screenshots):**
   - [x] ถ่ายสกรีนช็อตหน้าเว็บจริงผ่าน Playwright (`file:///.../index.html`, 0 console errors) จำนวน 3 รูปใน `docs/images/` (`portfolio-overview.png`, `portfolio-projects.png`, `portfolio-gallery.png`)
   - [x] เขียน `README.md` (EN, 50 บรรทัด) และ `README_TH.md` (TH, 50 บรรทัด) ให้มีลำดับหัวข้อ 6 หัวข้อและลิงก์ตรงกันทั้งสองภาษา พร้อมลิงก์สลับภาษาและลิงก์เว็บ InfinityFree
@@ -41,3 +50,8 @@
 ## Summary
 - ตรวจสอบและอุดช่องโหว่เพิ่มเติมทั้งในเครื่องและบน InfinityFree เรียบร้อย 100% (13 ไฟล์ใน 8 โฟลเดอร์)
 - หมายเหตุ: แนะนำให้ผู้ใช้ไป Revoke/เปลี่ยน Gmail App Password (`emailsend.php`), Brevo SMTP Password (`send_email.php`), และ `ipinfo.io` Token (`jsfetch4.html`) เดิมที่เคยอยู่ใน commit แรกด้วย หากจะเปิด repo เป็น Public บน GitHub
+
+## How to test (security guard)
+- ใช้ Docker ไม่ต้องติดตั้ง PHP ในเครื่อง: `docker run --rm -v "<repo>:/app" -w /app php:8.3-cli php _security/tests/guard_test.php`
+- endpoint/flow test ต้องเปิด server ก่อน: `php -S 127.0.0.1:8080 -t /app &` แล้วรัน `php _security/tests/endpoints_test.php` และ `php _security/tests/flow_test.php`
+- static test: `php _security/tests/forms_test.php`

@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../../_security/guard.php'; guard_session(); if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') { guard_require_admin(); guard_require_post(); } ?>
 <?php include 'config.php'; ?>
 <!DOCTYPE html>
 <html>
@@ -6,6 +7,7 @@
 
 <h2>Add User</h2>
 <form method="POST">
+    <?= guard_csrf_field() ?>
     Name: <input type="text" name="name" required>
     Email: <input type="email" name="email" required>
     <button type="submit" name="submit">Add</button>
@@ -38,7 +40,7 @@ while ($row = $result->fetch_assoc()) {
         <td>{$uemail}</td>
         <td>
             <a href='edit.php?id={$uid}'>Edit</a> | 
-            <a href='delete.php?id={$uid}' onclick='return confirm(\"Are you sure?\")'>Delete</a>
+            <form method='post' action='delete.php' style='display:inline' onsubmit='return confirm(\"Are you sure?\")'>" . guard_csrf_field() . "<input type='hidden' name='id' value='{$uid}'><button type='submit'>Delete</button></form>
         </td>
     </tr>";
 }

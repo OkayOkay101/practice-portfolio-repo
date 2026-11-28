@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../_security/guard.php'; guard_require_admin(); if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') { guard_require_post(); } ?>
 CREATE TABLE catbreeds (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name_th VARCHAR(255) NOT NULL,

@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../../../_security/guard.php'; guard_require_admin(); if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') { guard_require_post(); } ?>
 <?php
 include 'config.php';
 $id = (int)($_GET['id'] ?? 0);
@@ -24,6 +25,7 @@ $row = $result->fetch_assoc() ?: ['name' => '', 'email' => ''];
 <body>
 <h2>Edit User</h2>
 <form method="POST">
+    <?= guard_csrf_field() ?>
     Name: <input type="text" name="name" value="<?= htmlspecialchars($row['name'], ENT_QUOTES, 'UTF-8') ?>" required>
     Email: <input type="email" name="email" value="<?= htmlspecialchars($row['email'], ENT_QUOTES, 'UTF-8') ?>" required>
     <button type="submit" name="update">Update</button>

@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/../_security/guard.php'; guard_session(); ?>
 <?php
 error_reporting(0);
 ini_set('display_errors', 0);
@@ -71,7 +72,7 @@ if (!$result) {
                             <td>
                                 <button class="btn btn-info btn-sm view-details" data-id="<?= $row['id']; ?>">🔍 ดูรายละเอียด</button>
                                 <a href="edit.php?id=<?= $row['id']; ?>" class="btn btn-warning btn-sm">✏️ แก้ไข</a>
-                                <a href="delete.php?id=<?= $row['id']; ?>" class="btn btn-danger btn-sm" onclick="return confirm('ยืนยันการลบสายพันธุ์นี้?');">🗑️ ลบ</a>
+                                <form method="post" action="delete.php" style="display:inline" onsubmit="return confirm('ยืนยันการลบสายพันธุ์นี้?');"><?= guard_csrf_field() ?><input type="hidden" name="id" value="<?= $row['id']; ?>"><button type="submit" class="btn btn-danger btn-sm">🗑️ ลบ</button></form>
                             </td>
                         </tr>
                     <?php } ?>
@@ -107,7 +108,7 @@ $(document).ready(function() {
         $.ajax({
             url: "toggle_visibility.php",
             type: "POST",
-            data: { id: catId },
+            data: { id: catId, csrf_token: <?= json_encode($_SESSION["guard_csrf"]) ?> },
             success: function(response) {
                 if (response === "1") {
                     button.removeClass("btn-danger").addClass("btn-success").text("✅ แสดง");
@@ -129,7 +130,7 @@ $(document).ready(function() {
         $.ajax({
             url: "view_details.php",
             type: "POST",
-            data: { id: catId },
+            data: { id: catId, csrf_token: <?= json_encode($_SESSION["guard_csrf"]) ?> },
             success: function(response) {
                 $("#detailsContent").html(response);
                 $("#detailsModal").modal("show");

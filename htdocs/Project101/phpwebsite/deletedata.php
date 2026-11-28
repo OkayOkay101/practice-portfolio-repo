@@ -1,9 +1,10 @@
+<?php require_once __DIR__ . '/../../../_security/guard.php'; p101_require_manage(); guard_require_post(); ?>
 <?php
 require('dbconnect.php');
 
 // ตรวจสอบว่ามีการส่ง id มาหรือไม่
-if (isset($_GET['id']) && is_numeric($_GET['id'])) {
-    $emp_id = intval($_GET['id']); // แปลงค่าพารามิเตอร์ให้เป็นตัวเลข
+if (isset($_POST['id']) && is_numeric($_POST['id'])) {
+    $emp_id = intval($_POST['id']); // แปลงค่าพารามิเตอร์ให้เป็นตัวเลข
 
     // ลบข้อมูลจากฐานข้อมูล
     $sql = "DELETE FROM employee WHERE emp_id = ?";
