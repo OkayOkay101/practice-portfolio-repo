@@ -10,6 +10,10 @@
 - ไม่มีงานค้าง
 
 ## Done
+- [x] **รอบ 4 (`github-docs` Bilingual README + Screenshots):**
+  - [x] ถ่ายสกรีนช็อตหน้าเว็บจริงผ่าน Playwright (`file:///.../index.html`, 0 console errors) จำนวน 3 รูปใน `docs/images/` (`portfolio-overview.png`, `portfolio-projects.png`, `portfolio-gallery.png`)
+  - [x] เขียน `README.md` (EN, 50 บรรทัด) และ `README_TH.md` (TH, 50 บรรทัด) ให้มีลำดับหัวข้อ 6 หัวข้อและลิงก์ตรงกันทั้งสองภาษา พร้อมลิงก์สลับภาษาและลิงก์เว็บ InfinityFree
+  - [x] ตรวจสอบความยาว (50/50 บรรทัด), ลิงก์ไฟล์/รูปภาพ, รูปแบบลิงก์หัวข้อ และคำแปลไทย (`CALQUES=0`) ผ่านทั้งหมด
 - [x] **รอบ 3 (Documentation & ADRs):**
   - [x] แก้ไข documentation drift ใน `README.md` (อัปเดตจำนวนไฟล์ที่ติดตามใน Git เป็น 314 ไฟล์ พร้อมสรุปโครงสร้างโปรเจกต์, การรันในเครื่อง, การ deploy บน InfinityFree และลิงก์ไปยัง [http://practice-portfolio.infinityfreeapp.com/](http://practice-portfolio.infinityfreeapp.com/) กับ GitHub)
   - [x] สร้าง `docs/adr/README.md` (ดัชนี ADR)
@@ -20,7 +24,7 @@
 
 ## Files
 - Updated: `README.md`, `STATE.md`
-- Created: `docs/adr/README.md`, `docs/adr/0001-local-php-router-code-panel.md`, `docs/adr/0002-security-hardening-and-infinityfree-htaccess.md`
+- Created: `README_TH.md`, `docs/images/portfolio-overview.png`, `docs/images/portfolio-projects.png`, `docs/images/portfolio-gallery.png`, `docs/adr/README.md`, `docs/adr/0001-local-php-router-code-panel.md`, `docs/adr/0002-security-hardening-and-infinityfree-htaccess.md`
 
 ## How to check
 - `http://practice-portfolio.infinityfreeapp.com/` -> 200 OK (มี Security Headers: `X-Content-Type-Options`, `X-Frame-Options`, `X-XSS-Protection`, `Referrer-Policy`)
