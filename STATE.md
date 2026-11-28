@@ -4,7 +4,7 @@
 ปิดช่องโหว่ความปลอดภัยของแบบฝึกหัด PHP ที่เผยแพร่บน InfinityFree (`http://practice-portfolio.infinityfreeapp.com/`) และดูแลเอกสารให้ตรงกับโค้ด
 
 ## Open
-- รอผู้ใช้อนุมัติ **force-push** ขึ้น GitHub (`OkayOkay101/practice-portfolio-repo`) เพราะประวัติถูกเขียนใหม่เพื่อลบ API key และ hash ของทุก commit เปลี่ยนแล้ว
+- [x] force-push ประวัติใหม่ขึ้น GitHub แล้ว (2026-11-29, `a454e0d` → `2bacfb4`) clone ใหม่ตรวจแล้วไม่มี key แต่ commit เก่ายังเปิดผ่าน SHA ได้จาก cache ของ GitHub ถ้าต้องการลบให้หมด ให้ติดต่อ GitHub Support ให้ purge cached views
 - ผู้ใช้ต้อง revoke key เดิมที่ผู้ให้บริการเอง (Alpha Vantage, key 32-hex ที่ไม่ได้ใช้, Firebase web key ของโปรเจกต์ `practicephp`) และตั้ง domain restriction ให้ Firebase key ตัวใหม่
 - ผู้ใช้ต้องรัน `htdocs/Project101/phpwebsite/migrate_emp_pass.sql` บน DB ของ InfinityFree เอง ก่อนรัน ระบบยังเก็บรหัสผ่านเป็น MD5 อยู่ แต่ไม่มีใครถูกล็อกออก
 - รอผู้ใช้อนุมัติอัปโหลดขึ้น InfinityFree ต้องอัปโหลด `_security/guard.php`, `.htaccess` และไฟล์ PHP ที่แก้ทั้งหมด ถ้าต้องการแก้ข้อมูลบนเว็บ ให้สร้าง `_security/admin.config.php` จาก `admin.config.example.php` บนเซิร์ฟเวอร์ ถ้าไม่สร้าง เว็บจะเป็นแบบอ่านอย่างเดียว
