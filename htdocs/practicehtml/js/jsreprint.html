@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>JavaScript</h2>
+    <button onclick="reset()">Reset</button>
+    <button onclick="swap1()">Swap</button>
+    <p id="demo"></p>
+
+<script>
+    let text1 = "";
+    let number = 0;
+    let swap = 0;
+    setInterval(updateTime, 500);
+    
+    function updateTime() {
+        if (swap === 0) {
+        text1 += number + "<br>";
+        number++;
+        document.getElementById("demo").innerHTML = text1;
+        } else {
+        text1 += number ;
+        number++;
+        document.getElementById("demo").innerHTML = text1;
+        }
+
+    }
+
+    function swap1() {
+        if (swap === 0) {
+            swap = 1;
+        } else {
+            swap = 0;
+        }
+    }
+
+    function reset() {
+        text1 = "";
+        number = 0;
+        document.getElementById("demo").innerHTML = text1;
+    }
+</script>
+
+</body>
+</html>

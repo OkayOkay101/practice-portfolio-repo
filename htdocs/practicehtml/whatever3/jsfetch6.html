@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+            <h2>Bossfight</h2>
+    <p id="demo">Fetching...</p>
+
+<script>
+        const apiKey = "YOUR_API_KEY";
+        const city = "New York";
+
+        
+fetch("https://api.adviceslip.com/advice")
+    .then(response => response.json())
+    .then(data => {
+        console.log("Data:", data);
+        const adviceData = data; 
+
+        const messageData = adviceData.slip.advice;
+        const messageId = adviceData.slip.id;
+
+
+        document.getElementById("demo").innerHTML = messageId +". " +messageData;
+
+
+    })
+
+
+    
+    .catch(error => console.error("Error fetching data:", error));
+
+
+</script>
+
+</body>
+</html>

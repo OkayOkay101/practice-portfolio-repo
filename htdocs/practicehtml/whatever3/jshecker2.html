@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+                <h2>Bossfight</h2>
+    <p id="demo">Fetching...</p>
+
+
+
+<script>
+
+
+            let commands = [
+            "Connecting to secure server...",
+            "Bypassing firewall...",
+            "Extracting encrypted passwords...",
+            "Injecting malicious code...",
+            "Accessing confidential data...",
+            "Uploading payload...",
+            "Hack complete!",  
+            "Logging off..."
+        ];
+
+function comrand() {
+        x = Math.floor(Math.random() * commands.length);
+        document.getElementById("demo").innerHTML = commands[x];
+}
+
+
+
+        setInterval(comrand, 500);
+
+</script>
+</body>
+</html>

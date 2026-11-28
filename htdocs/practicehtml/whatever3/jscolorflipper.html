@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Flipper</title>
+</head>
+<body style="background-color: lightblue; text-align: center; padding: 50px;">
+
+    <p id="demo">Current Color: lightblue</p>
+    <h1>Color Flipper</h1>
+    <button onclick="myFunction()">Click Me</button>
+
+<script>
+
+let color = 1;
+let bgColor = "red";
+
+function myFunction() {
+    if (color === 1) {
+        bgColor = "red";  // Use '=' for assignment
+        color = 2;
+    } else if (color === 2) {
+        bgColor = "green";
+        color = 3;
+    } else {
+        bgColor = "blue";
+        color = 1;
+    }
+    
+    // Update the background color and the displayed color name
+    document.body.style.backgroundColor = bgColor;
+    document.getElementById("demo").textContent = `Current Color: ${bgColor}`;
+}
+</script>
+
+</body>
+</html>

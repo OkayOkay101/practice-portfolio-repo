@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+            <h1>TO DO</h1>
+    <p id="output"></p>
+<button onclick="addParagraph()">Add Paragraph</button>
+<h1>The Document Object</h1>
+
+
+<script>
+  function addParagraph() {
+    const p = document.createElement("p");
+    p.textContent = "This paragraph was added dynamically!";
+    document.getElementById("output").appendChild(p);
+
+  btn = document.createElement("button");
+  btn.textContent = "Delete";
+  btn.onclick = function () {
+    p.remove(); // remove this paragraph when button is clicked
+    console.log("Button clicked");
+  };
+
+  button2 = document.createElement("button");
+    button2.textContent = "Test";
+    button2.onclick = function () {
+    console.log(Math.random());
+    };
+
+  p.appendChild(btn); // 🔥 Append button to paragraph
+  p.appendChild(button2); // 🔥 Append button to paragraph
+  
+  document.getElementById("output").appendChild(p);
+
+
+  }
+
+
+</script>
+</body>
+</html>

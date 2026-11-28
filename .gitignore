@@ -1,0 +1,13 @@
+# Dependencies & logs
+node_modules/
+vendor/
+*.log
+.DS_Store
+Thumbs.db
+
+# Large media & local binaries
+*.mp3
+*.mp4
+*.zip
+*.rar
+*.exe

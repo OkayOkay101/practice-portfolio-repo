@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+
+<script>
+    let user = { name: "Alice", age: 25  , thing: "hello"};
+let jsonString = JSON.stringify(user);
+console.log(jsonString); // '{"name":"Alice","age":25}'
+
+    let user2 = '{"name": "Alice", "age": 25}';
+let parsedUser = JSON.parse(user2);
+console.log(parsedUser); // { name: 'Alice', age: 25 }
+
+    let user3 = {thinger: "t483hfg"};
+let jsonString2 = JSON.stringify(user3);
+console.log(jsonString2); // '{"thinger":"t483hfg"}'
+
+</script>
+</body>
+</html>

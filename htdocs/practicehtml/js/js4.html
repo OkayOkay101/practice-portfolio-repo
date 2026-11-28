@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <p id="demo"></p>
+    
+  <button onclick="alert('Button clicked!')">Click Me</button>
+  <a href="https://www.google.com">
+    <button>Click Me</button>
+  </a>
+  
+
+<script>
+
+function myFunction(p1, p2) {
+  return p1 * p2 + 10;
+}
+function plushundred(result3) {
+    return result3 + 100;
+}
+
+function toCelsius(f) {
+  return (5/9) * (f-32);
+}
+
+function myFunction2(p11, p22) {
+  return x + 10;
+}
+
+    let x,y;
+    x = 6;
+    x = x + 2 *10;
+    y = x + 10;
+    z = y ** 2;
+    result = x > y;
+    result2 = x > y;
+    owo = "owo";
+    owo += "uwu";
+    let length = 16;
+    let number1 = 16 + "Volvo" + "20";
+    let john = "'JOHN CENA'"
+    let cars = ["Saab","Volvo","BMW"];
+    let result1 = myFunction(3,86);
+    let result3 = plushundred(3);
+
+    document.getElementById("demo").innerHTML = x + " is the value of x" +  y +" is the value of y "+ z + result +"<br>"+
+     result2 + owo + number1 + john + (x != y) + cars[2] + typeof cars + myFunction(3,6) + result1 +"<br>" + result3 +"<br>"+ toCelsius(100) + myFunction2(3,6);
+
+
+
+</script>
+
+
+</body>
+</html>

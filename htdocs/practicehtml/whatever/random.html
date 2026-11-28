@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>หยุดซึ้อหวยไทยเถาะ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        #savedNumbers {
+            margin-top: 20px;
+        }
+        .saved-item {
+            margin: 10px 0;
+            font-size: 1.2em;
+            letter-spacing: 0.3em;
+        }
+        .delete-btn {
+            margin-left: 20px;
+            color: red;
+            cursor: pointer;
+        }
+        #compareSection, #bulkGenerateSection {
+            margin-top: 30px;
+        }
+        input[type="number"], input[type="text"] {
+            padding: 5px;
+            font-size: 1em;
+        }
+    </style>
+</head>
+<body>
+    <h1>สุ่มตัวเลขแบบสุ่ม (1 - 1,000,000)</h1>
+    <p id="randomNumber">คลิกปุ่มเพื่อสุ่มตัวเลข</p>
+    <button onclick="generateRandomNumber()">สุ่ม 1 ตัว</button>
+    <button onclick="deleteAllNumbers()">ลบทั้งหมดที่บันทึกไว้</button>
+
+    <div id="bulkGenerateSection">
+        <h3>สุ่มตัวเลขหลายตัว</h3>
+        <input type="number" id="amountToGenerate" min="1" max="1000" placeholder="จำนวนที่ต้องการสุ่ม" />
+        <button onclick="generateMultipleRandom()">สุ่มหลายตัว</button>
+    </div>
+
+    <div id="savedNumbers">
+        <h3>ตัวเลขที่บันทึกไว้:</h3>
+        <ul id="numberList"></ul>
+    </div>
+
+    <div id="compareSection">
+        <h3>เปรียบเทียบกับตัวเลขของคุณ</h3>
+        <p>กรอกตัวเลขคั่นด้วยลูกน้ำ (เช่น 12, 999, 54321)</p>
+        <input type="text" id="userInput" placeholder="กรอกตัวเลขของคุณ..." />
+        <button onclick="compareNumbers()">เปรียบเทียบ</button>
+        <p>หรือสุ่มตัวเลขแล้วเปรียบเทียบ:</p>
+        <input type="number" id="randomCompareAmount" min="1" max="100" placeholder="จำนวนที่ต้องการเปรียบเทียบ" />
+        <button onclick="randomCompare()">เปรียบเทียบแบบสุ่ม</button>
+        <p id="compareResult"></p>
+        <p id="randomCompareDisplay"></p>
+    </div>
+
+    <script>
+        const saved = [];
+
+        function padNumber(num) {
+            return num.toString().padStart(6, '0');
+        }
+
+        function generateRandomNumber() {
+            const number = Math.floor(Math.random() * 1000000) + 1;
+            const formatted = padNumber(number);
+            document.getElementById("randomNumber").innerText = `ตัวเลขที่สุ่มได้: ${formatted}`;
+            saved.push(formatted);
+            updateSavedList();
+        }
+
+        function generateMultipleRandom() {
+            const amount = parseInt(document.getElementById("amountToGenerate").value);
+            if (isNaN(amount) || amount < 1 || amount > 1000) {
+                alert("กรุณากรอกจำนวนระหว่าง 1 ถึง 1000");
+                return;
+            }
+            for (let i = 0; i < amount; i++) {
+                const num = Math.floor(Math.random() * 1000000) + 1;
+                saved.push(padNumber(num));
+            }
+            updateSavedList();
+        }
+
+        function deleteNumber(index) {
+            saved.splice(index, 1);
+            updateSavedList();
+        }
+
+        function deleteAllNumbers() {
+            saved.length = 0;
+            updateSavedList();
+        }
+
+        function updateSavedList() {
+            const list = document.getElementById("numberList");
+            list.innerHTML = "";
+            saved.forEach((num, index) => {
+                const li = document.createElement("li");
+                li.className = "saved-item";
+                li.textContent = num;
+
+                const delBtn = document.createElement("span");
+                delBtn.textContent = "🗑️";
+                delBtn.className = "delete-btn";
+                delBtn.onclick = () => deleteNumber(index);
+
+                li.appendChild(delBtn);
+                list.appendChild(li);
+            });
+        }
+
+        function compareNumbers() {
+            const input = document.getElementById("userInput").value;
+            const compareResult = document.getElementById("compareResult");
+            if (!input.trim()) {
+                compareResult.innerText = "กรุณากรอกตัวเลขอย่างน้อย 1 ตัว";
+                return;
+            }
+
+            const inputNumbers = input.split(',')
+                .map(num => num.trim())
+                .filter(num => num && !isNaN(num) && num >= 1 && num <= 1000000)
+                .map(num => padNumber(num));
+
+            if (inputNumbers.length === 0) {
+                compareResult.innerText = "กรุณากรอกตัวเลขที่ถูกต้องระหว่าง 1 ถึง 1,000,000";
+                return;
+            }
+
+            const matches = inputNumbers.filter(num => saved.includes(num));
+            if (matches.length > 0) {
+                compareResult.innerText = `✅ พบตัวเลขที่ตรงกัน: ${matches.join(', ')}`;
+            } else {
+                compareResult.innerText = `❌ ไม่พบตัวเลขที่ตรงกัน`;
+            }
+        }
+
+        function randomCompare() {
+            const amount = parseInt(document.getElementById("randomCompareAmount").value);
+            const result = document.getElementById("compareResult");
+            const display = document.getElementById("randomCompareDisplay");
+
+            if (isNaN(amount) || amount < 1 || amount > 100) {
+                result.innerText = "กรุณากรอกจำนวนระหว่าง 1 ถึง 100 เพื่อเปรียบเทียบแบบสุ่ม";
+                return;
+            }
+
+            const generated = [];
+            for (let i = 0; i < amount; i++) {
+                const num = padNumber(Math.floor(Math.random() * 1000000) + 1);
+                generated.push(num);
+            }
+
+            const matches = generated.filter(num => saved.includes(num));
+            display.innerText = `ตัวเลขที่สุ่มเพื่อเปรียบเทียบ: ${generated.join(', ')}`;
+
+            if (matches.length > 0) {
+                result.innerText = `🎯 จาก ${amount} ตัวเลขที่สุ่ม มีตรงกัน ${matches.length} ตัว: ${matches.join(', ')}`;
+            } else {
+                result.innerText = `❌ ไม่มีตัวเลขที่ตรงกันจากการสุ่ม ${amount} ตัวเลข`;
+            }
+        }
+    </script>
+</body>
+</html>

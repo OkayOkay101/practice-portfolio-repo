@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<p id="demo"></p>
+<script>
+
+    let text1 = 0;
+    let number = 0;
+
+    for (let i = 0; i < 3; i++) {
+    console.log(`Outer loop iteration: ${i}`);
+        text1 += number + "<br>";
+        number++;
+    document.getElementById("demo").innerHTML = text1
+
+    for (let j = 0; j < 3; j++) {
+        console.log(`  Inner loop iteration: ${j}`);
+        text1 += number ;
+        number++;
+    document.getElementById("demo").innerHTML = text1
+
+    }
+}
+</script>
+
+</body>
+</html>

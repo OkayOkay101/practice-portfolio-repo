@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Document</title>
+</head>
+<body>
+  <h1>TO DO</h1>
+  <p id="demo"></p>
+  <input id="id2" type="text" required />
+  <button onclick="myFunction()">OK</button>
+
+  <script>
+    function myFunction() {
+      let todo = document.getElementById("id2").value;
+      todo = todo.toLowerCase();
+      console.log("Input:", todo);
+
+      // Multiple magic words to look for
+      const magicWords = ["t", "urgent", "important", "call", "email"];
+
+      // Check if any magic word is found
+      //let found = false;
+      for (let word of magicWords) {
+        if (todo.includes(word)) {
+          console.log(`"${word}" was found in the text`);
+          //found = true;
+        }
+      }
+
+      /*if (!found) {
+        console.log("No magic words were found");
+      }*/
+
+      // Append the entered todo to the paragraph
+      document.getElementById("demo").innerHTML += todo + "<br>";
+      console.log("Words in the wordlist", magicWords);
+    }
+  </script>
+</body>
+</html>

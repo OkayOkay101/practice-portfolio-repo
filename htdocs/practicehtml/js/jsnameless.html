@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+        <h2>JavaScript</h2>
+        <h1><p id="demo"></p></h1>
+
+        <script>
+    let text1 = "";
+    let timeout;
+
+    setInterval(updateTime, 50);
+
+
+    function updateTime() {
+        text1 = Math.random();
+        document.getElementById("demo").innerHTML = text1;
+    }
+
+    function myFunction() {
+  timeout = setTimeout(alertFunc, 3000);
+}
+
+function alertFunc() {
+  alert("You have passed the test");
+  myFunction()
+}
+
+window.onload = myFunction;
+        </script>
+
+    
+</body>
+</html>
+
+

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>The picture Element</h2>
+
+<picture>
+  <source media="(min-width: 650px)" srcset="dota2.jpg">
+  <source media="(min-width: 465px)" srcset="lol.jpg">
+  <img src="omori.gif" style="width:auto;">
+</picture>
+
+<p>Resize the browser to see different versions of the picture loading at different viewport sizes.
+The browser looks for the first source element where the media query matches the user's current viewport width,
+and fetches the image specified in the srcset attribute.</p>
+</body>
+</html>

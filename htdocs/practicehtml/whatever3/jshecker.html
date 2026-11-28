@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacker Terminal</title>
+    <style>
+        body { background-color: black; color: #00ff00; font-family: monospace; padding: 20px; }
+        #terminal { white-space: pre-wrap; word-break: break-word; }
+        .blinker { animation: blink 1s step-start infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+    <div id="terminal">Initializing hack sequence...</div>
+
+    <script>
+        const commands = [
+            "Connecting to secure server...",
+            "Bypassing firewall...",
+            "Extracting encrypted passwords...",
+            "Injecting malicious code...",
+            "Accessing confidential data...",
+            "Uploading payload...",
+            "Hack complete!",  
+            "Logging off..."
+        ];
+
+        const terminal = document.getElementById("terminal");
+        let commandIndex = 0;
+
+        function printCommand() {
+            if (commandIndex < commands.length) {
+                terminal.textContent += `> ${commands[commandIndex]}\n`;
+                commandIndex++;
+                setTimeout(printCommand, 1500);
+            } else {
+                terminal.textContent += "> Connection terminated.\n";
+            }
+        }
+
+        setTimeout(printCommand, 1000);
+    </script>
+</body>
+</html>

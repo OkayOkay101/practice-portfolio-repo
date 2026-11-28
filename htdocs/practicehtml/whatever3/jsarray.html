@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        <h1>TO DO</h1>
+    <p id="demo"></p>
+    <button onclick="funnyButton()">OK</button>
+
+<script>
+
+    let x = 0;
+    let array = [
+        "Fun with arrays1",
+        "Fun with arrays2",
+        "Fun with arrays3",
+        "Fun with arrays4",
+        "Fun with arrays5",
+    ]
+    
+    document.getElementById("demo").innerHTML = array[0];
+
+    function funnyButton() {
+        document.getElementById("demo").innerHTML = array[x];
+        x += 1;
+        array.push("Elderberry"); 
+        console.log(array);
+        if (x == 5) {
+            x = 0;
+        }
+        array.forEach((array, index) => {
+    console.log(`${index + 1}. ${array}`);
+});
+
+let longNames = array.filter(array => array.length > 15);
+console.log(longNames); // ['Fun with arrays4', 'Fun with arrays5']
+
+    }
+</script>
+</body>
+</html>

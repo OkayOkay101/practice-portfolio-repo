@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+        <div class="container">
+        <h2>Interactive Text Boxes</h2>
+
+    </div>
+    <p id="demo"></p>
+    <button onclick="bossfight1()">1</button>
+    <button onclick="bossfight2()">2</button>
+    <button onclick="bossfight3()">3</button>
+
+
+<script>
+    
+document.getElementById("demo").innerHTML = localStorage.getItem("name");
+
+function bossfight1() {
+
+    localStorage.setItem("name","John Doe");
+    document.getElementById("demo").innerHTML = localStorage.getItem("name");
+}
+
+function bossfight2() {
+
+    localStorage.setItem("name","John Day");
+    document.getElementById("demo").innerHTML = localStorage.getItem("name");
+}
+
+function bossfight3() {
+
+    localStorage.setItem("name","John Dao");
+    document.getElementById("demo").innerHTML = localStorage.getItem("name");
+}
+</script>
+
+</body>
+</html>

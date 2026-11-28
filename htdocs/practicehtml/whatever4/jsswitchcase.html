@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+            <label for="fruit">Choose fruit</label>
+    <select id="fruit" name="fruit">
+        <option value="apple">Apple</option>
+        <option value="banana">Banana</option>
+        <option value="orange">Orange</option>
+    </select>
+      <p id="demo"></p>
+    <button onclick="doFruit()">OK</button>
+
+
+
+<script>
+    // This script uses a switch statement to check the value of the selected fruit
+
+    function doFruit(){
+
+    let thing = document.getElementById("fruit").value;
+
+    switch (thing) {
+        case "apple" :
+            document.getElementById("demo").innerHTML = "You chose an apple";
+            console.log("You chose an apple");
+            break;
+        case "banana" :
+            document.getElementById("demo").innerHTML = "You chose a banana";
+            console.log("You chose a banana");
+            break;
+        case "orange" :
+            document.getElementById("demo").innerHTML = "You chose an orange";
+            console.log("You chose an orange");
+            break;
+        default:
+            document.getElementById("demo").innerHTML = "You chose something else";
+            console.log("You chose something else");
+            break;
+    }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+                <h1>TO DO</h1>
+    <p id="thing">TO DO</p><br>
+    <p id="output">Do thing here</p>
+<button onclick="myFunction()">Do thing</button>
+<h1>The Document Object</h1>
+
+<script>
+element = document.getElementById("output");
+element.addEventListener("mouseover", myFunction);
+
+function myFunction() {
+  document.getElementById("thing").innerHTML = Math.random();
+}
+
+//game ตรวจคำ
+
+document.addEventListener("keydown", function(e) {
+  console.log("Key down:", e.key);
+  if (e.key === "Enter") {
+    console.log("Enter key pressed");
+  }
+});
+document.addEventListener("keyup", function(e) {
+  console.log("Key up:", e.key);
+});
+</script>
+</body>
+</html>
+

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+        <label for="language">DO YOU LIKE MY CAR?</label>
+    <select id="language" name="language">
+        <option value="js">Yes</option>
+        <option value="py">No</option>
+        <option value="java">Idk</option>
+    </select>
+        <br>
+        <label for="likecar">HOW MUCH DO YOU LIKE MY CAR??</label>
+        <input type="range" id="volume" name="volume" min="0" max="200" value="50"><br><br>
+
+
+        
+<button type="submit" onclick="myFunction()">Submit</button>
+
+
+      <p id="response"></p>
+
+<script>
+
+    function myFunction() {
+      // This function will be called when the button is clicked
+      let selector = document.getElementById("language").value;
+      let volume = document.getElementById("volume").value;
+
+      if (selector === "js") {
+        selector = "Yes, I like your car!";
+      } else if (selector === "py") {
+        selector = "No, I don't like your car.";
+      } else if (selector === "java") {
+        selector = "I don't know about your car.";
+      } else {
+        selector = "Please select an option.";
+      }
+        document.getElementById("response").innerHTML = `${selector} Volume: ${volume}%`;
+    }
+
+</script>
+
+</body>
+</html>

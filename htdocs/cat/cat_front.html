@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .cat-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .cat-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            width: 300px;
+            text-align: center;
+        }
+        .cat-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>รายชื่อสายพันธุ์แมว</h1>
+    <div class="cat-container" id="catList"></div>
+
+    <script>
+        fetch('fetch_cats.php')
+            .then(response => response.json())
+            .then(data => {
+                let catList = document.getElementById('catList');
+                data.forEach(cat => {
+                    let catCard = document.createElement('div');
+                    catCard.className = 'cat-card';
+                    catCard.innerHTML = `
+                        <img src="${cat.image_url}" alt="${cat.name_th}">
+                        <h3>${cat.name_th} (${cat.name_en})</h3>
+                        <p>${cat.description}</p>
+                    `;
+                    catList.appendChild(catCard);
+                });
+            });
+    </script>
+</body>
+</html>

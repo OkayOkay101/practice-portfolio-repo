@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Bossfight</h2>
+    <p id="demo">100</p>
+    <button onclick="plus()">Plus</button>
+        <button onclick="reset()">Reset</button>
+
+    <button onclick="minus()">Minus</button>
+
+
+<script>
+        let number = 100;
+        function plus() {
+            number += 1;
+            document.getElementById("demo").innerHTML = number;
+        }
+
+            function minus() {
+            number -= 1;
+            document.getElementById("demo").innerHTML = number;
+        }
+
+            function reset() {
+            number = 100;
+            document.getElementById("demo").innerHTML = number;
+        } 
+
+</script>
+
+</body>
+</html>

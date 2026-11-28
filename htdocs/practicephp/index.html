@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Google Auth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font for a cleaner look */
+        body {
+            font-family: "Inter", sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-white p-8 rounded-lg shadow-lg max-w-md w-full text-center">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6">Firebase Google Authentication</h1>
+
+        <div id="auth-section">
+            <button id="signInButton"
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 transition duration-300 ease-in-out shadow-md">
+                Sign in with Google
+            </button>
+
+            <div id="userInfo" class="hidden mt-6">
+                <p class="text-lg text-gray-700 mb-2">Welcome, <span id="userName" class="font-semibold"></span>!</p>
+                <p class="text-sm text-gray-600 mb-4" id="userEmail"></p>
+                <img id="userPhoto" class="w-24 h-24 rounded-full mx-auto mb-4 border-2 border-blue-400" alt="User Photo">
+                <button id="signOutButton"
+                        class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50 transition duration-300 ease-in-out">
+                    Sign Out
+                </button>
+            </div>
+        </div>
+
+        <div id="message" class="mt-6 text-red-500 font-medium"></div>
+    </div>
+
+    <script type="module">
+        // 1. Import the necessary Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        // 2. Your web app's Firebase configuration object
+        // 🔥 IMPORTANT: Replace these placeholder values with your actual firebaseConfig
+const firebaseConfig = {
+  apiKey: "YOUR_FIREBASE_API_KEY",
+  authDomain: "clear-scene-465423-g4.firebaseapp.com",
+  databaseURL: "https://clear-scene-465423-g4-default-rtdb.firebaseio.com",
+  projectId: "clear-scene-465423-g4",
+  storageBucket: "clear-scene-465423-g4.firebasestorage.app",
+  messagingSenderId: "398657967564",
+  appId: "1:398657967564:web:efed552c82704bc250f969",
+};
+        // 3. Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+
+        // 4. Get the Authentication service instance
+        const auth = getAuth(app);
+
+        // Get references to HTML elements
+        const signInButton = document.getElementById('signInButton');
+        const signOutButton = document.getElementById('signOutButton');
+        const userInfoDiv = document.getElementById('userInfo');
+        const userNameSpan = document.getElementById('userName');
+        const userEmailSpan = document.getElementById('userEmail');
+        const userPhotoImg = document.getElementById('userPhoto');
+        const messageDiv = document.getElementById('message');
+
+        // Function to display messages
+        function showMessage(msg, isError = false) {
+            messageDiv.textContent = msg;
+            messageDiv.className = `mt-6 font-medium ${isError ? 'text-red-500' : 'text-green-600'}`;
+        }
+
+        // --- Google Sign-In Functionality ---
+        const provider = new GoogleAuthProvider();
+
+        signInButton.addEventListener('click', async () => {
+            try {
+                showMessage('Signing in...');
+                const result = await signInWithPopup(auth, provider);
+                const user = result.user;
+                console.log("User signed in:", user);
+                // UI will be updated by the onAuthStateChanged listener below
+            } catch (error) {
+                const errorCode = error.code;
+                const errorMessage = error.message;
+                console.error("Sign-in error:", errorCode, errorMessage);
+                let displayMessage = `Sign-in failed: ${errorMessage}`;
+                if (errorCode === 'auth/popup-closed-by-user') {
+                    displayMessage = 'Sign-in pop-up closed. Please try again.';
+                }
+                showMessage(displayMessage, true);
+            }
+        });
+
+        // --- Sign-Out Functionality ---
+        signOutButton.addEventListener('click', async () => {
+            try {
+                showMessage('Signing out...');
+                await signOut(auth);
+                console.log("User signed out.");
+                // Optional: You could add a fetch call here to notify your PHP backend to destroy the session.
+            } catch (error) {
+                console.error("Sign-out error:", error);
+                showMessage(`Sign-out failed: ${error.message}`, true);
+            }
+        });
+
+        // --- Authentication State Observer ---
+        // This listener fires on sign-in or sign-out and sends the token to the PHP backend.
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // User is signed in
+                // ✅ GET AND SEND ID TOKEN TO PHP BACKEND
+                user.getIdToken().then(idToken => {
+                    fetch('/verify-token.php', { // The path to your PHP verification script
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ idToken: idToken }),
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        console.log('PHP Server response:', data);
+                        if (data.status === 'success') {
+                            showMessage('Server session created successfully!', false);
+                        } else {
+                            showMessage('Server verification failed: ' + data.message, true);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error sending token to server:', error);
+                        showMessage('Error communicating with server.', true);
+                    });
+                });
+
+                // Update the UI
+                signInButton.classList.add('hidden');
+                userInfoDiv.classList.remove('hidden');
+                userNameSpan.textContent = user.displayName || 'Guest';
+                userEmailSpan.textContent = user.email;
+                userPhotoImg.src = user.photoURL || 'https://placehold.co/96x96/cccccc/333333?text=No+Photo';
+                userPhotoImg.alt = user.displayName ? `${user.displayName}'s photo` : 'User photo';
+            } else {
+                // User is signed out
+                signInButton.classList.remove('hidden');
+                userInfoDiv.classList.add('hidden');
+                showMessage('Please sign in to continue.', false);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <h1>TO DO</h1>
+    <p id="demo"></p>
+    <input id="id2" type="string" required>
+    <button onclick="myFunction()">OK</button>
+        <button onclick="deleteText()">Delete</button>
+
+
+
+
+<script>
+
+let commands = [
+    "Checking calendar for deadlines...",
+    "Prioritizing urgent tasks...",
+    "Writing project report...",
+    "Reviewing code changes...",
+    "Fixing bugs in production...",
+    "Updating project documentation...",
+    "Sending follow-up emails...",
+];
+
+            document.getElementById("demo").innerHTML = commands.join("<br>");
+
+
+
+
+
+    function myFunction() {
+        todo = document.getElementById("id2").value;
+        commands = commands.concat(todo);
+
+        document.getElementById("demo").innerHTML = commands.join("<br>");
+    }
+
+    function deleteText(index) {
+        commands.splice(index, 1);
+        document.getElementById("demo").innerHTML = commands.join("<br>");
+    }
+</script>
+
+</body>
+</html>

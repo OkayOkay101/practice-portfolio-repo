@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+     <p>Control Pages</p>
+    <p id="demo"></p>
+
+<script>
+    fetch('https://jsonplaceholder.typicode.com/albums/1')
+  .then(response => response.json())
+  .then(data => {
+                // Insert the fetched data into the paragraph
+                const paragraph = document.getElementById("demo");
+                paragraph.textContent = `Name: ${data.name} - Email: ${data.email} - postID: ${data.postId} - Body: ${data.body}; - ID: ${data.id} - Title: ${data.title}`;
+            })
+  .catch(error => console.error('Error:', error));
+
+</script>
+</body>
+</html>
