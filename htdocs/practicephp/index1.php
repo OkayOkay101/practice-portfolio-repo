@@ -84,7 +84,7 @@ if (isset($_POST['doit'])) {
 }
 ?>
 const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
+  apiKey: "",
   authDomain: "clear-scene-465423-g4.firebaseapp.com",
   databaseURL: "https://clear-scene-465423-g4-default-rtdb.firebaseio.com",
   projectId: "clear-scene-465423-g4",
